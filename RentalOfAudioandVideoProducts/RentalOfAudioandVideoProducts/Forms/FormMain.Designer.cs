@@ -133,27 +133,6 @@
             reportsToolStripMenuItem.Size = new Size(73, 24);
             reportsToolStripMenuItem.Text = "Отчеты";
             // 
-            // wordToolStripMenuItem
-            // 
-            wordToolStripMenuItem.Name = "wordToolStripMenuItem";
-            wordToolStripMenuItem.Size = new Size(224, 26);
-            wordToolStripMenuItem.Text = "word";
-            wordToolStripMenuItem.Click += wordToolStripMenuItem_Click;
-            // 
-            // pdfToolStripMenuItem
-            // 
-            pdfToolStripMenuItem.Name = "pdfToolStripMenuItem";
-            pdfToolStripMenuItem.Size = new Size(224, 26);
-            pdfToolStripMenuItem.Text = "pdf";
-            pdfToolStripMenuItem.Click += pdfToolStripMenuItem_Click;
-            // 
-            // excelToolStripMenuItem
-            // 
-            excelToolStripMenuItem.Name = "excelToolStripMenuItem";
-            excelToolStripMenuItem.Size = new Size(224, 26);
-            excelToolStripMenuItem.Text = "excel";
-            excelToolStripMenuItem.Click += excelToolStripMenuItem_Click;
-            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
