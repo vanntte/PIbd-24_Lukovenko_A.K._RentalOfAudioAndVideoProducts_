@@ -1,6 +1,8 @@
+using RentalOfAudioandVideoProducts.Forms;
+using RentalOfAudioandVideoProducts.Forms.ReportForms;
 using System.Runtime.Serialization;
 using Unity;
-using RentalOfAudioandVideoProducts.Forms;
+
 
 namespace RentalOfAudioandVideoProducts
 {
@@ -110,5 +112,12 @@ namespace RentalOfAudioandVideoProducts
                 MessageBox.Show(ex.Message, "Ошибка при загрузке", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void wordToolStripMenuItem_Click(object sender, EventArgs e) => _container.Resolve<WordReportForm>().ShowDialog();
+
+        private void excelToolStripMenuItem_Click(object sender, EventArgs e) => _container.Resolve<ExcelReportForm>().ShowDialog();
+
+        private void pdfToolStripMenuItem_Click(object sender, EventArgs e) => _container.Resolve<PdfReportForm>().ShowDialog();
     }
+    
 }
