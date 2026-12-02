@@ -1,4 +1,7 @@
-﻿using RentalOfAudioandVideoProducts.Entities;
+﻿using Microsoft.Extensions.Logging;
+using RentalOfAudioandVideoProducts.Data;
+using Newtonsoft.Json;
+using RentalOfAudioandVideoProducts.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,11 +13,68 @@ namespace RentalOfAudioandVideoProducts.Repositories.Implementations
 
     internal class ActorRepository : IActorRepository
     {
-        public void CreateActor(Actor actor) { }
-        public void DeleteActor(int id) { }
-        public Actor ReadActorById(int id) => Actor.CreateEntity(0, string.Empty);
-        public IEnumerable<Actor> ReadActors() => [];
-        public void UpdateActor(Actor actor) { }
+        private readonly ILogger<ActorRepository> _logger;
+
+        public ActorRepository(ILogger<ActorRepository> logger)
+        {
+            _logger = logger;
+        }
+
+        public IEnumerable<Actor> ReadActors()
+        {
+            _logger.LogInformation("Получение всех актёров");
+            using (DataContext context = new())
+            {
+                return context.Actors.ToList();
+            }
+        }
+
+        public Actor ReadActorById(int id)
+        {
+            using (DataContext context = new())
+            {
+                return context.Actors.FirstOrDefault(a => a.Id == id);
+            }
+        }
+
+        public void CreateActor(Actor actor)
+        {
+            _logger.LogInformation("Добавление актёра");
+            _logger.LogDebug("Объект: {json}", JsonConvert.SerializeObject(actor));
+            using (DataContext context = new())
+            {
+                context.Actors.Add(actor);
+                context.SaveChanges();
+            }
+        }
+
+        public void UpdateActor(Actor actor)
+        {
+            _logger.LogInformation("Редактирование актёра");
+            _logger.LogDebug("Объект: {json}", JsonConvert.SerializeObject(actor));
+            using (DataContext context = new())
+            {
+                context.Actors.Update(actor);
+                context.SaveChanges();
+            }
+        }
+
+        public void DeleteActor(int id)
+        {
+            _logger.LogInformation("Удаление актёра");
+            _logger.LogDebug("Объект: {json}", JsonConvert.SerializeObject(id));
+            using (DataContext context = new())
+            {
+                var actor = context.Actors.FirstOrDefault(a => a.Id == id);
+                if (actor != null)
+                {
+                    context.Actors.Remove(actor);
+                    context.SaveChanges();
+                }
+            }
+        }
     }
+
+
 
 }

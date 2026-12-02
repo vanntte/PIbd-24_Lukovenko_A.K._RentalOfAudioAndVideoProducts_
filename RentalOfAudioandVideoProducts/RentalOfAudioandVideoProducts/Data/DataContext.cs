@@ -24,7 +24,7 @@ namespace RentalOfAudioandVideoProducts.Data
         {
             if (!optionsBuilder.IsConfigured)
             {
-                optionsBuilder.UseNpgsql("Host=localhost;Port=5433;Database=RentalDatabase;Username=postgres;Password=luk10092007");
+                optionsBuilder.UseNpgsql("Host=localhost;Port=5433;Database=DB_Rental;Username=postgres;Password=luk10092007");
             }
         }
 
