@@ -186,6 +186,15 @@ namespace RentalOfAudioandVideoProducts.Builders
             cellFormats.Append(new CellFormat { FontId = 0, FillId = 0, BorderId = 0 });
 
             cellFormats.Append(new CellFormat { FontId = 1, FillId = 0, BorderId = 0 });
+
+            cellFormats.Append(new CellFormat
+            {
+                FontId = 0,
+                FillId = 0,
+                BorderId = 0,
+                Alignment = new Alignment { Horizontal = HorizontalAlignmentValues.Left, Vertical = VerticalAlignmentValues.Center }
+            });
+
             stylesPart.Stylesheet.Append(cellFormats);
 
             stylesPart.Stylesheet.Save();
