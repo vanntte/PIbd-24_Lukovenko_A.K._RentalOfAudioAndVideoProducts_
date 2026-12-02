@@ -33,6 +33,8 @@
             label1 = new Label();
             label2 = new Label();
             btnCreate = new Button();
+            comboBoxProduct = new ComboBox();
+            label3 = new Label();
             SuspendLayout();
             // 
             // dateTimePickerStart
@@ -69,7 +71,7 @@
             // 
             // btnCreate
             // 
-            btnCreate.Location = new Point(44, 218);
+            btnCreate.Location = new Point(44, 315);
             btnCreate.Name = "btnCreate";
             btnCreate.Size = new Size(135, 54);
             btnCreate.TabIndex = 4;
@@ -77,11 +79,30 @@
             btnCreate.UseVisualStyleBackColor = true;
             btnCreate.Click += btnCreate_Click;
             // 
+            // comboBoxProduct
+            // 
+            comboBoxProduct.FormattingEnabled = true;
+            comboBoxProduct.Location = new Point(156, 203);
+            comboBoxProduct.Name = "comboBoxProduct";
+            comboBoxProduct.Size = new Size(250, 28);
+            comboBoxProduct.TabIndex = 5;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(36, 211);
+            label3.Name = "label3";
+            label3.Size = new Size(66, 20);
+            label3.TabIndex = 6;
+            label3.Text = "Продукт";
+            // 
             // ExcelReportForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(label3);
+            Controls.Add(comboBoxProduct);
             Controls.Add(btnCreate);
             Controls.Add(label2);
             Controls.Add(label1);
@@ -100,5 +121,7 @@
         private Label label1;
         private Label label2;
         private Button btnCreate;
+        private ComboBox comboBoxProduct;
+        private Label label3;
     }
 }

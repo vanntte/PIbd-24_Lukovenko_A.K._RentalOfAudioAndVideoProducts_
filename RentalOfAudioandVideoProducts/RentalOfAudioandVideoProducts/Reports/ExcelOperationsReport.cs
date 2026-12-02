@@ -13,42 +13,72 @@ namespace RentalOfAudioandVideoProducts.Reports
     {
         private readonly IRentalRepository _rentalRepo;
         private readonly IRentalItemRepository _rentalItemRepo;
+        private readonly IProductRepository _productRepo;
         private readonly ILogger<ExcelOperationsReport> _logger;
 
-        public ExcelOperationsReport(IRentalRepository rentalRepo, IRentalItemRepository rentalItemRepo, ILogger<ExcelOperationsReport> logger)
+        public ExcelOperationsReport(IRentalRepository rentalRepo, IRentalItemRepository rentalItemRepo, IProductRepository productRepo, ILogger<ExcelOperationsReport> logger)
         {
             _rentalRepo = rentalRepo;
             _rentalItemRepo = rentalItemRepo;
+            _productRepo = productRepo;
             _logger = logger;
         }
 
-        public bool CreateReport(string filePath, DateTime start, DateTime end)
+        public bool CreateReport(string filePath, DateTime start, DateTime end, int? productId)
         {
             try
             {
                 var rentals = _rentalRepo.ReadRentals()
-                    .Where(r => r.RentalDate.Date >= start.Date && r.RentalDate.Date <= end.Date)
-                    .ToList();
-                var data = new List<string[]> { new[] { "ID Аренды", "Дата", "Сумма", "Кол-во дисков" } };
+                     .Where(r => r.RentalDate.Date >= start.Date && r.RentalDate.Date <= end.Date)
+                     .ToList();
+                var rentalIds = rentals.Select(r => r.Id).ToList();
 
-                foreach (var rental in rentals)
+                var allItems = _rentalItemRepo.ReadRentalItems()
+                    .Where(item => rentalIds.Contains(item.RentalId))
+                    .ToList();
+
+                var products = _productRepo.ReadProducts().ToDictionary(p => p.Id, p => p.Title);
+
+                var data = new List<string[]> { new[] { "Продукт", "Кол-во аренд", "Сумма" } };
+
+                var groupedData = allItems
+                    .GroupBy(item => item.ProductId)
+                    .Select(g => new
+                    {
+                        ProductId = g.Key,
+                        ProductName = products.ContainsKey(g.Key) ? products[g.Key] : "Неизвестный",
+                        Count = g.Sum(x => x.Quantity),
+                        TotalSum = g.Sum(x => x.Quantity * x.PriceAtRental)
+                    })
+                    .ToList();
+
+                if (productId.HasValue)
                 {
-                    var items = _rentalItemRepo.ReadRentalItemsByRental(rental.Id).ToList();
-                    decimal totalSum = items.Sum(i => i.Quantity * i.PriceAtRental);
-                    int totalQty = items.Sum(i => i.Quantity);
-                    data.Add(new[] { rental.Id.ToString(), rental.RentalDate.ToShortDateString(), totalSum.ToString("C"), totalQty.ToString() });
+                    groupedData = groupedData.Where(x => x.ProductId == productId.Value).ToList();
                 }
 
-                decimal grandTotal = rentals.Sum(r => _rentalItemRepo.ReadRentalItemsByRental(r.Id).Sum(i => i.Quantity * i.PriceAtRental));
-                data.Add(new[] { "Итого", "", grandTotal.ToString("C"), "" });
+                foreach (var item in groupedData)
+                {
+                    data.Add(new[]
+                    {
+                        item.ProductName,
+                        item.Count.ToString(),
+                        item.TotalSum.ToString("C")
+                    });
+                }
+
+                int grandTotalCount = groupedData.Sum(x => x.Count);
+                decimal grandTotalSum = groupedData.Sum(x => x.TotalSum);
+                data.Add(new[] { "Итого", grandTotalCount.ToString(), grandTotalSum.ToString("C") });
 
                 new ExcelBuilder(filePath)
-                    .AddHeader($"Отчет по арендам за {start:dd.MM.yyyy} - {end:dd.MM.yyyy}", 0, 4)
-                    .AddTable(new[] { 15, 15, 15, 15 }, data)
+                    .AddHeader($"Отчет по продуктам за {start:dd.MM.yyyy} - {end:dd.MM.yyyy}", 0, 3)
+                    .AddTable(new[] { 30, 15, 15 }, data)
                     .Build();
 
-                _logger.LogInformation("Отчет Excel сформирован");
+                _logger.LogInformation("Отчет Excel сформирован"); 
                 return true;
+
             }
             catch (Exception ex)
             {

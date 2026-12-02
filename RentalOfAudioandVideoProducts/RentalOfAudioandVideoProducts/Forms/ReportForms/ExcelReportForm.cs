@@ -1,4 +1,5 @@
 ﻿using RentalOfAudioandVideoProducts.Reports;
+using RentalOfAudioandVideoProducts.Repositories;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,10 +17,14 @@ namespace RentalOfAudioandVideoProducts.Forms.ReportForms
     {
         private readonly IUnityContainer _container;
 
-        public ExcelReportForm(IUnityContainer container)
+        public ExcelReportForm(IUnityContainer container, IProductRepository productRepo)
         {
             InitializeComponent();
             _container = container ?? throw new ArgumentNullException(nameof(container));
+
+            comboBoxProduct.DataSource = productRepo.ReadProducts();
+            comboBoxProduct.DisplayMember = "Title";
+            comboBoxProduct.ValueMember = "Id";
         }
 
         private void btnCreate_Click(object sender, EventArgs e)
@@ -35,7 +40,9 @@ namespace RentalOfAudioandVideoProducts.Forms.ReportForms
                 if (sfd.ShowDialog() != DialogResult.OK) return;
 
                 var report = _container.Resolve<ExcelOperationsReport>();
-                if (report.CreateReport(sfd.FileName, dateTimePickerStart.Value, dateTimePickerEnd.Value))
+                int? productId = comboBoxProduct.SelectedValue as int?;
+
+                if (report.CreateReport(sfd.FileName, dateTimePickerStart.Value, dateTimePickerEnd.Value, productId))
                 {
                     MessageBox.Show("Отчет сформирован!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
