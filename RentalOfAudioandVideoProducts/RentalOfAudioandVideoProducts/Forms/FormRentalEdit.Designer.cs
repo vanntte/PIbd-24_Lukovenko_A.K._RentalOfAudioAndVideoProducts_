@@ -39,7 +39,7 @@
             dateTimePickerReturnPlan = new DateTimePicker();
             dataGridViewItems = new DataGridView();
             ColumnProduct = new DataGridViewComboBoxColumn();
-            ColumnQuantitu = new DataGridViewTextBoxColumn();
+            ColumnQuantity = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dataGridViewItems).BeginInit();
             SuspendLayout();
             // 
@@ -125,7 +125,7 @@
             // dataGridViewItems
             // 
             dataGridViewItems.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewItems.Columns.AddRange(new DataGridViewColumn[] { ColumnProduct, ColumnQuantitu });
+            dataGridViewItems.Columns.AddRange(new DataGridViewColumn[] { ColumnProduct, ColumnQuantity });
             dataGridViewItems.Location = new Point(231, 218);
             dataGridViewItems.Name = "dataGridViewItems";
             dataGridViewItems.RowHeadersWidth = 51;
@@ -141,12 +141,12 @@
             ColumnProduct.SortMode = DataGridViewColumnSortMode.Automatic;
             ColumnProduct.Width = 125;
             // 
-            // ColumnQuantitu
+            // ColumnQuantity
             // 
-            ColumnQuantitu.HeaderText = "Количество";
-            ColumnQuantitu.MinimumWidth = 6;
-            ColumnQuantitu.Name = "ColumnQuantitu";
-            ColumnQuantitu.Width = 125;
+            ColumnQuantity.HeaderText = "Количество";
+            ColumnQuantity.MinimumWidth = 6;
+            ColumnQuantity.Name = "ColumnQuantity";
+            ColumnQuantity.Width = 125;
             // 
             // FormRentalEdit
             // 
@@ -184,6 +184,6 @@
         private DateTimePicker dateTimePickerReturnPlan;
         private DataGridView dataGridViewItems;
         private DataGridViewComboBoxColumn ColumnProduct;
-        private DataGridViewTextBoxColumn ColumnQuantitu;
+        private DataGridViewTextBoxColumn ColumnQuantity;
     }
 }

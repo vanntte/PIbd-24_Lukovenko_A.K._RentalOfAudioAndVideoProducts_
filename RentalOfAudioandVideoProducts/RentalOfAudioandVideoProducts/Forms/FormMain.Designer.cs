@@ -40,6 +40,9 @@
             operationsToolStripMenuItem = new ToolStripMenuItem();
             rentalsToolStripMenuItem = new ToolStripMenuItem();
             reportsToolStripMenuItem = new ToolStripMenuItem();
+            wordToolStripMenuItem = new ToolStripMenuItem();
+            pdfToolStripMenuItem = new ToolStripMenuItem();
+            excelToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -63,49 +66,49 @@
             // actorsToolStripMenuItem
             // 
             actorsToolStripMenuItem.Name = "actorsToolStripMenuItem";
-            actorsToolStripMenuItem.Size = new Size(224, 26);
+            actorsToolStripMenuItem.Size = new Size(190, 26);
             actorsToolStripMenuItem.Text = "Актеры";
             actorsToolStripMenuItem.Click += actorsToolStripMenuItem_Click;
             // 
             // genresToolStripMenuItem
             // 
             genresToolStripMenuItem.Name = "genresToolStripMenuItem";
-            genresToolStripMenuItem.Size = new Size(224, 26);
+            genresToolStripMenuItem.Size = new Size(190, 26);
             genresToolStripMenuItem.Text = "Жанры";
             genresToolStripMenuItem.Click += genresToolStripMenuItem_Click;
             // 
             // customersToolStripMenuItem
             // 
             customersToolStripMenuItem.Name = "customersToolStripMenuItem";
-            customersToolStripMenuItem.Size = new Size(224, 26);
+            customersToolStripMenuItem.Size = new Size(190, 26);
             customersToolStripMenuItem.Text = "Клиенты";
             customersToolStripMenuItem.Click += customersToolStripMenuItem_Click;
             // 
             // sellersToolStripMenuItem
             // 
             sellersToolStripMenuItem.Name = "sellersToolStripMenuItem";
-            sellersToolStripMenuItem.Size = new Size(224, 26);
+            sellersToolStripMenuItem.Size = new Size(190, 26);
             sellersToolStripMenuItem.Text = "Продавцы";
             sellersToolStripMenuItem.Click += sellersToolStripMenuItem_Click;
             // 
             // productsToolStripMenuItem
             // 
             productsToolStripMenuItem.Name = "productsToolStripMenuItem";
-            productsToolStripMenuItem.Size = new Size(224, 26);
+            productsToolStripMenuItem.Size = new Size(190, 26);
             productsToolStripMenuItem.Text = "Продукция";
             productsToolStripMenuItem.Click += productsToolStripMenuItem_Click;
             // 
             // rentalItemsToolStripMenuItem
             // 
             rentalItemsToolStripMenuItem.Name = "rentalItemsToolStripMenuItem";
-            rentalItemsToolStripMenuItem.Size = new Size(224, 26);
+            rentalItemsToolStripMenuItem.Size = new Size(190, 26);
             rentalItemsToolStripMenuItem.Text = "Аренда (чеки)";
             rentalItemsToolStripMenuItem.Click += rentalItemsToolStripMenuItem_Click;
             // 
             // performersToolStripMenuItem
             // 
             performersToolStripMenuItem.Name = "performersToolStripMenuItem";
-            performersToolStripMenuItem.Size = new Size(224, 26);
+            performersToolStripMenuItem.Size = new Size(190, 26);
             performersToolStripMenuItem.Text = "Исполнители";
             performersToolStripMenuItem.Click += performersToolStripMenuItem_Click;
             // 
@@ -119,15 +122,37 @@
             // rentalsToolStripMenuItem
             // 
             rentalsToolStripMenuItem.Name = "rentalsToolStripMenuItem";
-            rentalsToolStripMenuItem.Size = new Size(224, 26);
+            rentalsToolStripMenuItem.Size = new Size(144, 26);
             rentalsToolStripMenuItem.Text = "Аренда";
             rentalsToolStripMenuItem.Click += rentalsToolStripMenuItem_Click;
             // 
             // reportsToolStripMenuItem
             // 
+            reportsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { wordToolStripMenuItem, pdfToolStripMenuItem, excelToolStripMenuItem });
             reportsToolStripMenuItem.Name = "reportsToolStripMenuItem";
             reportsToolStripMenuItem.Size = new Size(73, 24);
             reportsToolStripMenuItem.Text = "Отчеты";
+            // 
+            // wordToolStripMenuItem
+            // 
+            wordToolStripMenuItem.Name = "wordToolStripMenuItem";
+            wordToolStripMenuItem.Size = new Size(224, 26);
+            wordToolStripMenuItem.Text = "word";
+            wordToolStripMenuItem.Click += wordToolStripMenuItem_Click;
+            // 
+            // pdfToolStripMenuItem
+            // 
+            pdfToolStripMenuItem.Name = "pdfToolStripMenuItem";
+            pdfToolStripMenuItem.Size = new Size(224, 26);
+            pdfToolStripMenuItem.Text = "pdf";
+            pdfToolStripMenuItem.Click += pdfToolStripMenuItem_Click;
+            // 
+            // excelToolStripMenuItem
+            // 
+            excelToolStripMenuItem.Name = "excelToolStripMenuItem";
+            excelToolStripMenuItem.Size = new Size(224, 26);
+            excelToolStripMenuItem.Text = "excel";
+            excelToolStripMenuItem.Click += excelToolStripMenuItem_Click;
             // 
             // FormMain
             // 
@@ -159,5 +184,8 @@
         private ToolStripMenuItem operationsToolStripMenuItem;
         private ToolStripMenuItem rentalsToolStripMenuItem;
         private ToolStripMenuItem reportsToolStripMenuItem;
+        private ToolStripMenuItem wordToolStripMenuItem;
+        private ToolStripMenuItem pdfToolStripMenuItem;
+        private ToolStripMenuItem excelToolStripMenuItem;
     }
 }
