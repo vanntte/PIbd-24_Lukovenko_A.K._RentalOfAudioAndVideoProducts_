@@ -110,7 +110,10 @@ namespace RentalOfAudioandVideoProducts.Forms
             MediaFormat format = MediaFormat.None;
             foreach (var elem in checkedListBoxFormat.CheckedItems)
             {
-                format |= (MediaFormat)elem;
+                if (Enum.TryParse<MediaFormat>(elem.ToString(), out MediaFormat result))
+                {
+                    format |= result;
+                }
             }
 
             return Product.CreateEntity(id,
