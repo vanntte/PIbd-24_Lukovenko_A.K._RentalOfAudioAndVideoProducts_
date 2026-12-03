@@ -21,6 +21,7 @@ namespace RentalOfAudioandVideoProducts.Forms
             InitializeComponent();
             _container = container ?? throw new ArgumentNullException(nameof(container));
             _customerRepository = customerRepository ?? throw new ArgumentNullException(nameof(customerRepository));
+            LoadList();
 
         }
 
