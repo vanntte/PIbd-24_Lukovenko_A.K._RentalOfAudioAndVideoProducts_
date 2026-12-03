@@ -45,13 +45,19 @@ namespace RentalOfAudioandVideoProducts.Reports
             try
             {
                 var builder = new WordBuilder(filePath).AddHeader("Справочники");
-
+                int[] twoCols = { 2000, 7000 };
+                int[] threeCols = { 1500, 4000, 3500 };
+                int[] fourCols = { 1500, 4500, 1500, 1500 };
+                int[] fiveCols = { 1000, 2000, 2000, 2000, 2000 };
                 if (includeGenres)
                 {
                     var genres = _genreRepo.ReadGenres().ToList();
                     var data = new List<string[]> { new[] { "ID", "Название" } };
                     data.AddRange(genres.Select(g => new[] { g.Id.ToString(), g.Name }));
-                    builder.AddParagraph("Жанры").AddTable(new[] { 1000, 5000 }, data);
+                    builder.AddHeader("Жанры")
+                   .AddParagraph("") 
+                   .AddTable(twoCols, data)
+                   .AddParagraph("");
                 }
 
                 if (includePerformers)
@@ -59,7 +65,7 @@ namespace RentalOfAudioandVideoProducts.Reports
                     var performers = _performerRepo.ReadPerformers().ToList();
                     var data = new List<string[]> { new[] { "ID", "Имя" } };
                     data.AddRange(performers.Select(p => new[] { p.Id.ToString(), p.Name }));
-                    builder.AddParagraph("Исполнители").AddTable(new[] { 1000, 5000 }, data);
+                    builder.AddHeader("Исполнители").AddParagraph("").AddTable(twoCols, data).AddParagraph("");
                 }
 
                 if (includeActors)
@@ -67,7 +73,7 @@ namespace RentalOfAudioandVideoProducts.Reports
                     var actors = _actorRepo.ReadActors().ToList();
                     var data = new List<string[]> { new[] { "ID", "Имя" } };
                     data.AddRange(actors.Select(a => new[] { a.Id.ToString(), a.Name }));
-                    builder.AddParagraph("Актеры").AddTable(new[] { 1000, 5000 }, data);
+                    builder.AddHeader("Актеры").AddParagraph("").AddTable(twoCols, data).AddParagraph("");
                 }
 
                 if (includeSellers)
@@ -75,7 +81,7 @@ namespace RentalOfAudioandVideoProducts.Reports
                     var sellers = _sellerRepo.ReadSellers().ToList();
                     var data = new List<string[]> { new[] { "ID", "Имя" } };
                     data.AddRange(sellers.Select(s => new[] { s.Id.ToString(), s.Name }));
-                    builder.AddParagraph("Продавцы").AddTable(new[] { 1000, 5000 }, data);
+                    builder.AddHeader("Продавцы").AddParagraph("").AddTable(twoCols, data).AddParagraph("");
                 }
 
                 if (includeCustomers)
@@ -83,7 +89,7 @@ namespace RentalOfAudioandVideoProducts.Reports
                     var customers = _customerRepo.ReadCustomers().ToList();
                     var data = new List<string[]> { new[] { "ID", "Имя", "Телефон" } };
                     data.AddRange(customers.Select(c => new[] { c.Id.ToString(), c.Name, c.Phone }));
-                    builder.AddParagraph("Клиенты").AddTable(new[] { 1000, 3000, 3000 }, data);
+                    builder.AddHeader("Клиенты").AddParagraph("").AddTable(threeCols, data).AddParagraph("");
                 }
 
                 if (includeProducts)
@@ -91,7 +97,7 @@ namespace RentalOfAudioandVideoProducts.Reports
                     var products = _productRepo.ReadProducts().ToList();
                     var data = new List<string[]> { new[] { "ID", "Название", "Цена", "Кол-во" } };
                     data.AddRange(products.Select(p => new[] { p.Id.ToString(), p.Title, p.RentalPrice.ToString("C"), p.Quantity.ToString() }));
-                    builder.AddParagraph("Продукция").AddTable(new[] { 1000, 3000, 1500, 1500 }, data);
+                    builder.AddHeader("Продукция").AddParagraph("").AddTable(fourCols, data).AddParagraph("");
                 }
 
 
@@ -107,7 +113,7 @@ namespace RentalOfAudioandVideoProducts.Reports
                         ri.Quantity.ToString(),
                         ri.PriceAtRental.ToString("C")
                     }));
-                    builder.AddParagraph("Позиции аренды").AddTable(new[] { 1000, 1500, 1500, 1500, 1500 }, data);
+                    builder.AddHeader("Позиции аренды").AddParagraph("").AddTable(fiveCols, data);
                 }
 
                 builder.Build();

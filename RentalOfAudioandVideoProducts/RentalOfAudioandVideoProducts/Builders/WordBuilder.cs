@@ -31,7 +31,7 @@ namespace RentalOfAudioandVideoProducts.Builders
         {
             var paragraph = _body.AppendChild(new Paragraph());
             var run = paragraph.AppendChild(new Run());
-            run.AppendChild(new RunProperties(new Bold()));
+            run.AppendChild(new RunProperties(new Bold(), new FontSize { Val = "32" }));
             run.AppendChild(new Text(header));
             return this;
         }
@@ -50,6 +50,7 @@ namespace RentalOfAudioandVideoProducts.Builders
 
             var table = new Table();
             table.AppendChild(new TableProperties(
+                new TableWidth { Width = "100%", Type = TableWidthUnitValues.Pct },
                 new TableBorders(
                     new TopBorder { Val = BorderValues.Single, Size = 12 },
                     new BottomBorder { Val = BorderValues.Single, Size = 12 },
