@@ -68,8 +68,19 @@ namespace RentalOfAudioandVideoProducts.Repositories.Implementations
                 var product = context.Products.FirstOrDefault(p => p.Id == id);
                 if (product != null)
                 {
-                    context.Products.Remove(product);
-                    context.SaveChanges();
+                    try
+                    {
+                        context.Products.Remove(product);
+                        context.SaveChanges();
+                    }
+                    catch (Exception ex)
+                    {
+                        if (ex.InnerException != null && ex.InnerException.Message.Contains("FK"))
+                        {
+                            throw new Exception("Невозможно удалить продукт, так как он используется в арендах. Сначала удалите все аренды с этим продуктом.");
+                        }
+                        throw;
+                    }
                 }
             }
         }

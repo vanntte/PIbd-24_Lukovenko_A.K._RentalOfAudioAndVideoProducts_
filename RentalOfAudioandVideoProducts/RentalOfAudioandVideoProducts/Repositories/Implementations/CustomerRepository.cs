@@ -67,8 +67,19 @@ namespace RentalOfAudioandVideoProducts.Repositories.Implementations
                 var customer = context.Customers.FirstOrDefault(c => c.Id == id);
                 if (customer != null)
                 {
-                    context.Customers.Remove(customer);
-                    context.SaveChanges();
+                    try
+                    {
+                        context.Customers.Remove(customer);
+                        context.SaveChanges();
+                    }
+                    catch (Exception ex)
+                    {
+                        if (ex.InnerException != null && ex.InnerException.Message.Contains("FK"))
+                        {
+                            throw new Exception("Невозможно удалить клиента, так как у него есть оформленные аренды. Сначала удалите все его аренды.");
+                        }
+                        throw;
+                    }
                 }
             }
         }
