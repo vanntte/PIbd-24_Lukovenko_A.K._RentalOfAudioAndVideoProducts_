@@ -68,8 +68,19 @@ namespace RentalOfAudioandVideoProducts.Repositories.Implementations
                 var actor = context.Actors.FirstOrDefault(a => a.Id == id);
                 if (actor != null)
                 {
-                    context.Actors.Remove(actor);
-                    context.SaveChanges();
+                    try
+                    {
+                        context.Actors.Remove(actor);
+                        context.SaveChanges();
+                    }
+                    catch (Exception ex)
+                    {
+                        if (ex.InnerException != null && ex.InnerException.Message.Contains("FK"))
+                        {
+                            throw new Exception("Невозможно удалить актера, так как к нему привязаны продукты. Сначала удалите все продукты этого актера.");
+                        }
+                        throw;
+                    }
                 }
             }
         }

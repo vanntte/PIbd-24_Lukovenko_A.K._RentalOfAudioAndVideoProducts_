@@ -67,8 +67,19 @@ namespace RentalOfAudioandVideoProducts.Repositories.Implementations
                 var seller = context.Sellers.FirstOrDefault(s => s.Id == id);
                 if (seller != null)
                 {
-                    context.Sellers.Remove(seller);
-                    context.SaveChanges();
+                    try
+                    {
+                        context.Sellers.Remove(seller);
+                        context.SaveChanges();
+                    }
+                    catch (Exception ex)
+                    {
+                        if (ex.InnerException != null && ex.InnerException.Message.Contains("FK"))
+                        {
+                            throw new Exception("Невозможно удалить продавца, так как у него есть оформленные аренды. Сначала удалите все его аренды.");
+                        }
+                        throw;
+                    }
                 }
             }
         }

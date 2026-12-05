@@ -38,8 +38,19 @@ namespace RentalOfAudioandVideoProducts.Repositories.Implementations
                 var genre = context.Genres.FirstOrDefault(g => g.Id == id);
                 if (genre != null)
                 {
-                    context.Genres.Remove(genre);
-                    context.SaveChanges();
+                    try
+                    {
+                        context.Genres.Remove(genre);
+                        context.SaveChanges();
+                    }
+                    catch (Exception ex)
+                    {
+                        if (ex.InnerException != null && ex.InnerException.Message.Contains("FK"))
+                        {
+                            throw new Exception("Невозможно удалить жанр, так как к нему привязаны продукты. Сначала удалите все продукты этого жанра.");
+                        }
+                        throw;
+                    }
                 }
             }
         }
