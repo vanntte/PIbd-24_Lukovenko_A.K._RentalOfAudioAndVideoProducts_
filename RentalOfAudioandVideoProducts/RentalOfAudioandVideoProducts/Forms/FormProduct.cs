@@ -22,6 +22,7 @@ namespace RentalOfAudioandVideoProducts.Forms
             InitializeComponent();
             _container = container ?? throw new ArgumentNullException(nameof(container));
             _productRepository = productRepository ?? throw new ArgumentNullException(nameof(productRepository));
+            LoadList();
         }
 
         private void FormProducts_Load(object sender, EventArgs e)
