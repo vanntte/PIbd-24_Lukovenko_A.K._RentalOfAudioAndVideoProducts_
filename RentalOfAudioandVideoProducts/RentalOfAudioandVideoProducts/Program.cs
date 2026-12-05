@@ -2,6 +2,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging;
 using RentalOfAudioandVideoProducts.Data;
+using RentalOfAudioandVideoProducts.Reports;
 using RentalOfAudioandVideoProducts.Repositories;
 using RentalOfAudioandVideoProducts.Repositories.Implementations;
 using Serilog;
@@ -40,6 +41,10 @@ namespace RentalOfAudioandVideoProducts
             container.RegisterType<IProductRepository, ProductRepository>();
             container.RegisterType<IRentalRepository, RentalRepository>();
             container.RegisterType<IRentalItemRepository, RentalItemRepository>();
+
+            container.RegisterType<WordDirectoryReport>();
+            container.RegisterType<ExcelOperationsReport>();
+            container.RegisterType<PdfChartReport>();
 
             return container;
         }

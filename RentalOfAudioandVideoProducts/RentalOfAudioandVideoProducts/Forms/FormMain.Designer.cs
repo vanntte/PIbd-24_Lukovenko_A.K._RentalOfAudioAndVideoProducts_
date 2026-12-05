@@ -41,8 +41,8 @@
             rentalsToolStripMenuItem = new ToolStripMenuItem();
             reportsToolStripMenuItem = new ToolStripMenuItem();
             wordToolStripMenuItem = new ToolStripMenuItem();
-            pdfToolStripMenuItem = new ToolStripMenuItem();
             excelToolStripMenuItem = new ToolStripMenuItem();
+            pdfToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -128,10 +128,31 @@
             // 
             // reportsToolStripMenuItem
             // 
-            reportsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { wordToolStripMenuItem, pdfToolStripMenuItem, excelToolStripMenuItem });
+            reportsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { wordToolStripMenuItem, excelToolStripMenuItem, pdfToolStripMenuItem });
             reportsToolStripMenuItem.Name = "reportsToolStripMenuItem";
             reportsToolStripMenuItem.Size = new Size(73, 24);
             reportsToolStripMenuItem.Text = "Отчеты";
+            // 
+            // wordToolStripMenuItem
+            // 
+            wordToolStripMenuItem.Name = "wordToolStripMenuItem";
+            wordToolStripMenuItem.Size = new Size(224, 26);
+            wordToolStripMenuItem.Text = "Word";
+            wordToolStripMenuItem.Click += wordToolStripMenuItem_Click;
+            // 
+            // excelToolStripMenuItem
+            // 
+            excelToolStripMenuItem.Name = "excelToolStripMenuItem";
+            excelToolStripMenuItem.Size = new Size(224, 26);
+            excelToolStripMenuItem.Text = "Excel";
+            excelToolStripMenuItem.Click += excelToolStripMenuItem_Click;
+            // 
+            // pdfToolStripMenuItem
+            // 
+            pdfToolStripMenuItem.Name = "pdfToolStripMenuItem";
+            pdfToolStripMenuItem.Size = new Size(224, 26);
+            pdfToolStripMenuItem.Text = "Pdf";
+            pdfToolStripMenuItem.Click += pdfToolStripMenuItem_Click;
             // 
             // FormMain
             // 
@@ -164,7 +185,7 @@
         private ToolStripMenuItem rentalsToolStripMenuItem;
         private ToolStripMenuItem reportsToolStripMenuItem;
         private ToolStripMenuItem wordToolStripMenuItem;
-        private ToolStripMenuItem pdfToolStripMenuItem;
         private ToolStripMenuItem excelToolStripMenuItem;
+        private ToolStripMenuItem pdfToolStripMenuItem;
     }
 }
