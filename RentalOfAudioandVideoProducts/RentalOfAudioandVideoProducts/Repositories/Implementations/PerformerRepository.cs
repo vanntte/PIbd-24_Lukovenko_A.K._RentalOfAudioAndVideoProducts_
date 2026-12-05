@@ -76,7 +76,7 @@ namespace RentalOfAudioandVideoProducts.Repositories.Implementations
                     {
                         if (ex.InnerException != null && ex.InnerException.Message.Contains("FK"))
                         {
-                            throw new Exception("Невозможно удалить исполнителя, так как к нему привязаны продукты. Сначала удалите все продукты этого иисполнителя.");
+                            throw new Exception("Невозможно удалить исполнителя, так как он привязан к продуктам. Сначала удалите связи.");
                         }
                         throw;
                     }
