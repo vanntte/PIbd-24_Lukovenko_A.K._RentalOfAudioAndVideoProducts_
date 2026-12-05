@@ -73,7 +73,7 @@ namespace RentalOfAudioandVideoProducts.Repositories.Implementations
                         context.Actors.Remove(actor);
                         context.SaveChanges();
                     }
-                    catch (Exception ex)
+                    catch(Exception ex)
                     {
                         if (ex.InnerException != null && ex.InnerException.Message.Contains("FK"))
                         {
